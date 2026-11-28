@@ -1,36 +1,18 @@
 # Beyond the Signal
 
-A Minecraft Java 1.21.1 / Fabric mod about radio astronomy and an unknown civilization beyond the world.
+Minecraft Java 1.21.1 / Fabric / Java 21. Version 0.2.0.
 
-## Prototype 0.1.0
+## Receiver console
+Craft a Radio Receiver from three copper ingots, two iron ingots, redstone and an amethyst shard. Place under open sky in the Overworld. Right-click with an empty hand to open the console. Tune with the arrow buttons, scan manually or enable AUTO (one sample per second). SOUND toggles receiver feedback for this console session. Shift-right-click still tunes without opening the screen.
 
-- Craft a Radio Receiver from copper, iron, redstone and an amethyst shard.
-- Place it under an unobstructed sky in the Overworld.
-- Sneak + right-click with an empty hand to cycle eight frequencies.
-- Right-click with an empty hand to scan. During thunderstorms, reception is degraded.
-- Look for a narrow-band signal with a repeating sequence. It is simulated locally; the mod never connects to real radio equipment or external services.
+The eight-channel spectrum shows relative simulated power; the waterfall shows the last 24 samples during the current GUI session. A narrow-band candidate can be found near the repeating signal. Thunder and obstructions affect the readings. Sound events currently reuse vanilla audio. The simulation does not use real radio data or network requests.
 
-This is a minimal gameplay prototype: block-state tuning persists in the world; the receiver reuses vanilla textures and reports results in chat. No custom GUI, antenna multiblock, persistent signal log or energy system yet.
+The server validates console distance/block, owns the tuning and computes spectral samples. The channel persists in block state; the console history and sound/auto switches are session-only. No permanent recordings yet.
 
-## Build and run
-
-Requires JDK 21 and Gradle 8.8. Install Gradle or generate a wrapper with `gradle wrapper --gradle-version 8.8`.
-
-```sh
-gradle build
-gradle runClient
-```
-
-The remapped mod JAR is generated in `build/libs/` (use the one without the `-sources` suffix). Install Fabric Loader 0.16.14 and Fabric API 0.102.1+1.21.1 alongside the mod.
-
-Creative mode: Functional Blocks tab, or `/give @s beyond_the_signal:radio_receiver`.
+## Build
+Requires JDK 21, Gradle 8.8, Fabric Loader 0.16.14 and Fabric API 0.102.1+1.21.1.
+`gradle build` runs unit tests and creates the remapped JAR in build/libs. `gradle runClient` opens the development client. GitHub Actions also uploads the JAR on successful build.
+Creative: Functional Blocks or `/give @s beyond_the_signal:radio_receiver`.
 
 ## Manual smoke test
-
-1. Start a 1.21.1 world, place a receiver outdoors and scan on channel 1.
-2. Cycle all eight channels and compare the readings.
-3. Confirm the selected channel persists after saving and reopening.
-4. Cover the receiver with a solid block; scan again. Test in a thunderstorm and in the Nether.
-5. Break the receiver with a pickaxe and check the item drop.
-
-`gradle test` exercises the pure signal model.
+Open console, tune, scan, enable auto, mute, cover receiver and try thunder. Check waterfall updates and multiplayer state synchronization. Break receiver or walk away while GUI is open; it should close. Reopen world and verify stored frequency.

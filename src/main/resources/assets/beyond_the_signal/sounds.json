@@ -1,0 +1,38 @@
+{
+  "receiver.tune": {
+    "subtitle": "gui.beyond_the_signal.sound.tune",
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.hat",
+        "type": "event"
+      }
+    ]
+  },
+  "receiver.noise": {
+    "subtitle": "gui.beyond_the_signal.sound.noise",
+    "sounds": [
+      {
+        "name": "minecraft:block.fire.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "receiver.detect": {
+    "subtitle": "gui.beyond_the_signal.sound.detect",
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.chime",
+        "type": "event"
+      }
+    ]
+  },
+  "receiver.interference": {
+    "subtitle": "gui.beyond_the_signal.sound.interference",
+    "sounds": [
+      {
+        "name": "minecraft:block.redstone_torch.burnout",
+        "type": "event"
+      }
+    ]
+  }
+}

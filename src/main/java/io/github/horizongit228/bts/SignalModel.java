@@ -19,6 +19,19 @@ public final class SignalModel {
         return (channel + 1) % CHANNEL_COUNT;
     }
 
+    /** Relative spectral power 0..100. Noise is reproducible for a given sample seed. */
+    public static int power(int channel, boolean overworld, boolean openSky, boolean thunder, long seed) {
+        Reading reading = scan(channel, overworld, openSky, thunder);
+        int noise = new java.util.Random(seed + channel * 92821L).nextInt(19);
+        return switch (reading) {
+            case NO_SKY, NO_SOURCE -> noise / 4;
+            case INTERFERENCE -> 48 + noise * 2;
+            case NOISE -> 8 + noise;
+            case CANDIDATE -> 40 + noise;
+            case REPEATING_SIGNAL -> 82 + noise;
+        };
+    }
+
     public static Reading scan(int channel, boolean overworld, boolean openSky, boolean thunder) {
         if (channel < 0 || channel >= CHANNEL_COUNT) throw new IllegalArgumentException("Invalid channel");
         if (!overworld) return Reading.NO_SOURCE;

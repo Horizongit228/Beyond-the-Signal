@@ -8,6 +8,9 @@
   "entrypoints": {
     "main": [
       "io.github.horizongit228.bts.BeyondTheSignal"
+    ],
+    "client": [
+      "io.github.horizongit228.bts.client.BtsClient"
     ]
   },
   "depends": {

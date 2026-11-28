@@ -4,6 +4,7 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.screen.SimpleNamedScreenHandlerFactory;
 import net.minecraft.state.StateManager;
 import net.minecraft.state.property.IntProperty;
 import net.minecraft.text.Text;
@@ -20,33 +21,21 @@ public final class RadioReceiverBlock extends Block {
         super(settings);
         setDefaultState(getStateManager().getDefaultState().with(CHANNEL, 0));
     }
-
-    @Override
-    protected MapCodec<? extends Block> getCodec() {
-        return CODEC;
-    }
-
-    @Override
-    protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
-        builder.add(CHANNEL);
-    }
-
-    @Override
-    protected ActionResult onUse(BlockState state, World world, BlockPos pos,
-                                 PlayerEntity player, BlockHitResult hit) {
+    @Override protected MapCodec<? extends Block> getCodec() { return CODEC; }
+    @Override protected void appendProperties(StateManager.Builder<Block, BlockState> builder) { builder.add(CHANNEL); }
+    @Override protected ActionResult onUse(BlockState state, World world, BlockPos pos,
+                                             PlayerEntity player, BlockHitResult hit) {
         if (world.isClient) return ActionResult.SUCCESS;
-        int channel = state.get(CHANNEL);
         if (player.isSneaking()) {
-            channel = SignalModel.nextChannel(channel);
+            int channel = SignalModel.nextChannel(state.get(CHANNEL));
             world.setBlockState(pos, state.with(CHANNEL, channel), Block.NOTIFY_ALL);
+            ReceiverSounds.play(world, pos, ReceiverSounds.TUNE, 0.35f);
             player.sendMessage(Text.translatable("message.beyond_the_signal.tuned",
-                channel + 1, SignalModel.frequency(channel)), false);
+                channel + 1, SignalModel.frequency(channel)), true);
         } else {
-            var reading = SignalModel.scan(channel, world.getRegistryKey().equals(World.OVERWORLD),
-                world.isSkyVisible(pos.up()), world.isThundering());
-            player.sendMessage(Text.translatable("message.beyond_the_signal.scan",
-                SignalModel.frequency(channel)), false);
-            player.sendMessage(Text.translatable("message.beyond_the_signal." + reading.name().toLowerCase(java.util.Locale.ROOT)), false);
+            player.openHandledScreen(new SimpleNamedScreenHandlerFactory(
+                (id, inventory, user) -> new ReceiverHandler(id, inventory, world, pos),
+                Text.translatable("block.beyond_the_signal.radio_receiver")));
         }
         return ActionResult.CONSUME;
     }

@@ -4,6 +4,15 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class SignalModelTest {
+    @Test void spectrumPowerMatchesEnvironment() {
+        for(int i=0;i<8;i++) {
+            int clear=SignalModel.power(i,true,true,false,42);
+            assertTrue(clear>=0 && clear<=100);
+            assertTrue(SignalModel.power(i,true,false,false,42)<10);
+            assertEquals(clear,SignalModel.power(i,true,true,false,42));
+        }
+        assertTrue(SignalModel.power(5,true,true,false,42)>SignalModel.power(4,true,true,false,42));
+    }
     @Test void tuningWraps() {
         assertEquals(0, SignalModel.nextChannel(7));
         assertEquals(1, SignalModel.nextChannel(0));
