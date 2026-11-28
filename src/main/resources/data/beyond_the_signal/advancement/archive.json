@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "beyond_the_signal:signal_cartridge"
+    },
+    "title": {
+      "translate": "advancement.beyond_the_signal.archive.title"
+    },
+    "description": {
+      "translate": "advancement.beyond_the_signal.archive.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "beyond_the_signal:signal_cartridge"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "obtain"
+    ]
+  ],
+  "parent": "beyond_the_signal:antenna"
+}

@@ -10,6 +10,18 @@
     "beyond_the_signal:dish_panel",
     "beyond_the_signal:antenna_feed",
     "beyond_the_signal:antenna_mount",
-    "beyond_the_signal:signal_decoder"
+    "beyond_the_signal:signal_decoder",
+    "beyond_the_signal:solar_panel",
+    "beyond_the_signal:battery_bank",
+    "beyond_the_signal:power_cable",
+    "beyond_the_signal:radio_filter",
+    "beyond_the_signal:signal_amplifier",
+    "beyond_the_signal:analysis_terminal",
+    "beyond_the_signal:signal_indicator",
+    "beyond_the_signal:hazard_stripe",
+    "beyond_the_signal:ventilation_grille",
+    "beyond_the_signal:laboratory_tiles",
+    "beyond_the_signal:dark_steel",
+    "beyond_the_signal:white_panel"
   ]
 }

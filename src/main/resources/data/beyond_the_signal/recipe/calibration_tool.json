@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    " C ",
+    " P "
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:compass"
+    },
+    "C": {
+      "item": "beyond_the_signal:circuit_board"
+    },
+    "P": {
+      "item": "beyond_the_signal:copper_coil"
+    }
+  },
+  "result": {
+    "id": "beyond_the_signal:calibration_tool",
+    "count": 1
+  }
+}

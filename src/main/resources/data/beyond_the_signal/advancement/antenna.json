@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "beyond_the_signal:antenna_mount"
+    },
+    "title": {
+      "translate": "advancement.beyond_the_signal.antenna.title"
+    },
+    "description": {
+      "translate": "advancement.beyond_the_signal.antenna.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "beyond_the_signal:antenna_mount"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "obtain"
+    ]
+  ],
+  "parent": "beyond_the_signal:root"
+}

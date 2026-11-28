@@ -30,3 +30,5 @@ test { useJUnitPlatform() }
 
 // Allow the headless worldgen smoke test to issue server-console commands.
 tasks.named('runServer', JavaExec) { standardInput = System.in }
+
+apply from: 'gradle/textures.gradle'

@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "charge=0": {
+      "model": "beyond_the_signal:block/battery_bank"
+    },
+    "charge=1": {
+      "model": "beyond_the_signal:block/battery_bank_1"
+    },
+    "charge=2": {
+      "model": "beyond_the_signal:block/battery_bank_2"
+    },
+    "charge=3": {
+      "model": "beyond_the_signal:block/battery_bank_3"
+    },
+    "charge=4": {
+      "model": "beyond_the_signal:block/battery_bank_4"
+    },
+    "charge=5": {
+      "model": "beyond_the_signal:block/battery_bank_5"
+    },
+    "charge=6": {
+      "model": "beyond_the_signal:block/battery_bank_6"
+    },
+    "charge=7": {
+      "model": "beyond_the_signal:block/battery_bank_7"
+    },
+    "charge=8": {
+      "model": "beyond_the_signal:block/battery_bank_8"
+    },
+    "charge=9": {
+      "model": "beyond_the_signal:block/battery_bank_9"
+    },
+    "charge=10": {
+      "model": "beyond_the_signal:block/battery_bank_10"
+    },
+    "charge=11": {
+      "model": "beyond_the_signal:block/battery_bank_11"
+    },
+    "charge=12": {
+      "model": "beyond_the_signal:block/battery_bank_12"
+    },
+    "charge=13": {
+      "model": "beyond_the_signal:block/battery_bank_13"
+    },
+    "charge=14": {
+      "model": "beyond_the_signal:block/battery_bank_14"
+    },
+    "charge=15": {
+      "model": "beyond_the_signal:block/battery_bank_15"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+// Reproducible, dependency-free 16x16 pixel art.
+def generatedTextures = layout.buildDirectory.dir('generated/btsTextures')
+sourceSets.main.resources.srcDir(generatedTextures)
+tasks.register('generateBtsTextures') {
+    inputs.file('gradle/textures.gradle')
+    outputs.dir(generatedTextures)
+    doLast {
+        def root = new File(generatedTextures.get().asFile, 'assets/beyond_the_signal/textures')
+        def rgb = { int r, int g, int b -> (int)(0xff000000L | (r << 16) | (g << 8) | b) }
+        def metal = { int v, int n -> rgb(v+n,v+n+3,v+n+5) }
+        def render = { String folder, String id, Closure pixel ->
+            def image = new java.awt.image.BufferedImage(16,16,java.awt.image.BufferedImage.TYPE_INT_ARGB)
+            for(int y=0;y<16;y++) for(int x=0;x<16;x++) image.setRGB(x,y,(int)pixel(x,y))
+            def out = new File(root, folder+'/'+id+'.png')
+            out.parentFile.mkdirs()
+            javax.imageio.ImageIO.write(image,'png',out)
+        }
+        def blocks = ['solar_panel','battery_bank','power_cable','radio_filter','signal_amplifier','analysis_terminal','signal_indicator','hazard_stripe','ventilation_grille','acoustic_panel','laboratory_tiles','dark_steel','white_panel']
+        blocks.each { id ->
+            render('block',id) { x,y ->
+                int n=(x*71+y*53+x*y*17)%9-4
+                boolean edge=x==0 || x==15 || y==0 || y==15
+                boolean bolt=(x==2 || x==13) && (y==2 || y==13)
+                switch(id) {
+                    case 'solar_panel': return edge || x%5==0 || y%5==0 ? metal(105,n) : rgb(24+n,57+n,106+n)
+                    case 'battery_bank': return edge ? metal(41,n) : bolt ? rgb(189,192,185) : y<4 ? rgb(104,121,68) : metal(78,n)
+                    case 'power_cable': return x%4==0 ? rgb(179,105,47) : metal(43,n)
+                    case 'radio_filter': return edge ? metal(46,n) : y%4==0 ? rgb(143,99,45) : metal(99,n)
+                    case 'signal_amplifier': return edge ? metal(45,n) : x%3==0 ? metal(56,n) : metal(116,n)
+                    case 'analysis_terminal': return edge ? metal(46,n) : bolt ? rgb(170,183,185) : metal(92,n)
+                    case 'signal_indicator': return metal(edge?40:84,n)
+                    case 'hazard_stripe': return edge ? metal(48,n) : (x+y)%8<4 ? rgb(213+n,166+n,28) : metal(40,n)
+                    case 'ventilation_grille': return metal(edge?87:y%3==0?130:33,n)
+                    case 'acoustic_panel': return metal(edge?51:(x+y)%3==0?65:89,n)
+                    case 'laboratory_tiles': return metal(x%8==0 || y%8==0?113:192,n)
+                    case 'dark_steel': return metal(edge?29:bolt?100:51,n)
+                    case 'white_panel': return metal(edge?128:bolt?109:211,n)
+                    default: return metal(100,n)
+                }
+            }
+        }
+        [[37,45,46],[221,110,25],[77,185,101],[239,55,43]].eachWithIndex { c,i ->
+            render('block','indicator_'+i) { x,y -> x==0||x==15||y==0||y==15 ? metal(43,0) : rgb(c[0],c[1],c[2]) }
+        }
+        def items = ['circuit_board','copper_coil','silicon_wafer','handheld_scanner','field_notebook','calibration_tool']
+        items.each { id ->
+            render('item',id) { x,y ->
+                if(x<2||x>13||y<2||y>14) return 0
+                if(x==2||x==13||y==2||y==14) return rgb(42,46,47)
+                switch(id){
+                    case 'copper_coil': return x%3==0||y==4||y==12 ? rgb(232,162,94) : rgb(112,60,31)
+                    case 'silicon_wafer': return (x+y)%4==0 ? rgb(158,183,224) : rgb(65,97,163)
+                    case 'field_notebook': return x==4 ? rgb(195,153,95) : y==6||y==8||y==10 ? rgb(209,191,148) : rgb(120,85,55)
+                    case 'handheld_scanner': return y<9 ? ((x+y)%4==0?rgb(125,238,167):rgb(20,62,55)) : metal(74,0)
+                    case 'calibration_tool': return y<8 ? rgb(200,190,103) : metal(73,0)
+                    default: return x%4==0||y%4==0 ? rgb(195,162,68) : rgb(39,130,86)
+                }
+            }
+        }
+    }
+}
+tasks.named('processResources') { dependsOn('generateBtsTextures') }

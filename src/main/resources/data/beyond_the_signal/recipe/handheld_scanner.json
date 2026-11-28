@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "CGC",
+    " P "
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "C": {
+      "item": "beyond_the_signal:circuit_board"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "P": {
+      "item": "beyond_the_signal:steel_panel"
+    }
+  },
+  "result": {
+    "id": "beyond_the_signal:handheld_scanner",
+    "count": 1
+  }
+}

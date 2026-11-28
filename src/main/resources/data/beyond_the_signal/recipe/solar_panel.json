@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG",
+    "WWW",
+    "PCP"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "W": {
+      "item": "beyond_the_signal:silicon_wafer"
+    },
+    "P": {
+      "item": "beyond_the_signal:steel_panel"
+    },
+    "C": {
+      "item": "beyond_the_signal:circuit_board"
+    }
+  },
+  "result": {
+    "id": "beyond_the_signal:solar_panel",
+    "count": 1
+  }
+}

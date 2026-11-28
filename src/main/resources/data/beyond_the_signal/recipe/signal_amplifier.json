@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PCP",
+    "RWR",
+    "PAP"
+  ],
+  "key": {
+    "P": {
+      "item": "beyond_the_signal:steel_panel"
+    },
+    "C": {
+      "item": "beyond_the_signal:copper_coil"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "W": {
+      "item": "beyond_the_signal:circuit_board"
+    },
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    }
+  },
+  "result": {
+    "id": "beyond_the_signal:signal_amplifier",
+    "count": 1
+  }
+}

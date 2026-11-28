@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "level=0": {
+      "model": "beyond_the_signal:block/signal_indicator"
+    },
+    "level=1": {
+      "model": "beyond_the_signal:block/signal_indicator_1"
+    },
+    "level=2": {
+      "model": "beyond_the_signal:block/signal_indicator_2"
+    },
+    "level=3": {
+      "model": "beyond_the_signal:block/signal_indicator_3"
+    }
+  }
+}

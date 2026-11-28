@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PGP",
+    "WCW",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "beyond_the_signal:steel_panel"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "W": {
+      "item": "beyond_the_signal:circuit_board"
+    },
+    "C": {
+      "item": "minecraft:comparator"
+    }
+  },
+  "result": {
+    "id": "beyond_the_signal:analysis_terminal",
+    "count": 1
+  }
+}

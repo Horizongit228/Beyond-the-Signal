@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "beyond_the_signal:block/acoustic_panel"
+  }
+}

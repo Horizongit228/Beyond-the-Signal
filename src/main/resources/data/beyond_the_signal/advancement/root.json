@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "beyond_the_signal:radio_receiver"
+    },
+    "title": {
+      "translate": "advancement.beyond_the_signal.root.title"
+    },
+    "description": {
+      "translate": "advancement.beyond_the_signal.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:textures/block/iron_block.png"
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "beyond_the_signal:radio_receiver"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "obtain"
+    ]
+  ]
+}
