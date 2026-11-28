@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "facing=north,tilt=0": {
+      "model": "beyond_the_signal:block/antenna_mount_0",
+      "y": 0
+    },
+    "facing=east,tilt=0": {
+      "model": "beyond_the_signal:block/antenna_mount_0",
+      "y": 90
+    },
+    "facing=south,tilt=0": {
+      "model": "beyond_the_signal:block/antenna_mount_0",
+      "y": 180
+    },
+    "facing=west,tilt=0": {
+      "model": "beyond_the_signal:block/antenna_mount_0",
+      "y": 270
+    },
+    "facing=north,tilt=1": {
+      "model": "beyond_the_signal:block/antenna_mount",
+      "y": 0
+    },
+    "facing=east,tilt=1": {
+      "model": "beyond_the_signal:block/antenna_mount",
+      "y": 90
+    },
+    "facing=south,tilt=1": {
+      "model": "beyond_the_signal:block/antenna_mount",
+      "y": 180
+    },
+    "facing=west,tilt=1": {
+      "model": "beyond_the_signal:block/antenna_mount",
+      "y": 270
+    },
+    "facing=north,tilt=2": {
+      "model": "beyond_the_signal:block/antenna_mount_2",
+      "y": 0
+    },
+    "facing=east,tilt=2": {
+      "model": "beyond_the_signal:block/antenna_mount_2",
+      "y": 90
+    },
+    "facing=south,tilt=2": {
+      "model": "beyond_the_signal:block/antenna_mount_2",
+      "y": 180
+    },
+    "facing=west,tilt=2": {
+      "model": "beyond_the_signal:block/antenna_mount_2",
+      "y": 270
+    }
+  }
+}

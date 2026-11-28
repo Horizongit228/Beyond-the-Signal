@@ -13,6 +13,16 @@ class SignalModelTest {
         }
         assertTrue(SignalModel.power(5,true,true,false,42)>SignalModel.power(4,true,true,false,42));
     }
+    @Test void rareSignalsRequireAlignmentAndWindow(){
+        assertEquals(SignalModel.Reading.RARE_SIGNAL,SignalModel.observe(2,true,true,false,true,1,14000));
+        assertEquals(SignalModel.Reading.NOISE,SignalModel.observe(2,true,true,false,false,1,14000));
+        assertEquals(SignalModel.Reading.NOISE,SignalModel.observe(2,true,true,false,true,1,1000));
+        assertEquals(SignalModel.Reading.CANDIDATE,SignalModel.observe(5,true,true,false,false,1,14000));
+    }
+    @Test void binaryRoundTrip(){
+        assertEquals("WE HEAR YOU",SignalArchive.decode(SignalArchive.encode("WE HEAR YOU")));
+        assertThrows(IllegalArgumentException.class,()->SignalArchive.decode("123"));
+    }
     @Test void tuningWraps() {
         assertEquals(0, SignalModel.nextChannel(7));
         assertEquals(1, SignalModel.nextChannel(0));

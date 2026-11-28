@@ -7,7 +7,7 @@ public final class SignalModel {
     };
     public static final int CHANNEL_COUNT = FREQUENCIES.length;
 
-    public enum Reading { NO_SKY, NO_SOURCE, INTERFERENCE, NOISE, CANDIDATE, REPEATING_SIGNAL }
+    public enum Reading { NO_SKY, NO_SOURCE, INTERFERENCE, NOISE, CANDIDATE, REPEATING_SIGNAL, RARE_SIGNAL }
 
     private SignalModel() {}
 
@@ -28,7 +28,31 @@ public final class SignalModel {
             case INTERFERENCE -> 48 + noise * 2;
             case NOISE -> 8 + noise;
             case CANDIDATE -> 40 + noise;
-            case REPEATING_SIGNAL -> 82 + noise;
+            case REPEATING_SIGNAL, RARE_SIGNAL -> 82 + noise;
+        };
+    }
+
+    public static boolean aligned(int direction,int tilt,long day){
+        return direction==Math.floorMod(day,4) && tilt==Math.floorMod(day/4,3);
+    }
+    public static boolean rareWindow(long day,long time){
+        return Math.floorMod(day,3)==1 && Math.floorMod(time,24000)>=13000 && Math.floorMod(time,24000)<19000;
+    }
+    public static int rareChannel(long day){return Math.floorMod(day/3,2)==0?2:7;}
+    public static Reading observe(int channel,boolean overworld,boolean sky,boolean storm,boolean aligned,long day,long time){
+        Reading basic=scan(channel,overworld,sky,storm);
+        if(basic==Reading.NO_SKY || basic==Reading.NO_SOURCE || basic==Reading.INTERFERENCE)return basic;
+        if(aligned && rareWindow(day,time) && channel==rareChannel(day))return Reading.RARE_SIGNAL;
+        return basic==Reading.REPEATING_SIGNAL && !aligned?Reading.CANDIDATE:basic;
+    }
+    public static int observedPower(Reading reading,int channel,long seed){
+        int noise=new java.util.Random(seed+channel*92821L).nextInt(19);
+        return switch(reading){
+            case NO_SKY, NO_SOURCE -> noise/4;
+            case INTERFERENCE -> 48+noise*2;
+            case NOISE -> 8+noise;
+            case CANDIDATE -> 40+noise;
+            case REPEATING_SIGNAL, RARE_SIGNAL -> 82+noise;
         };
     }
 

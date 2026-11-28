@@ -24,6 +24,7 @@ public final class BeyondTheSignal implements ModInitializer {
     @Override
     public void onInitialize() {
         ReceiverSounds.init();
+        Equipment.init();
         Identifier id = Identifier.of(MOD_ID, "radio_receiver");
         Block receiver = Registry.register(Registries.BLOCK, id,
             new RadioReceiverBlock(AbstractBlock.Settings.copy(Blocks.IRON_BLOCK)));

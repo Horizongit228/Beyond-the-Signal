@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PP",
+    "PP"
+  ],
+  "key": {
+    "P": {
+      "item": "beyond_the_signal:steel_panel"
+    }
+  },
+  "result": {
+    "id": "beyond_the_signal:industrial_floor",
+    "count": 4
+  }
+}

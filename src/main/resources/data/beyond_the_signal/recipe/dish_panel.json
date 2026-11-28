@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " I ",
+    "IPI"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "P": {
+      "item": "beyond_the_signal:steel_panel"
+    }
+  },
+  "result": {
+    "id": "beyond_the_signal:dish_panel",
+    "count": 4
+  }
+}

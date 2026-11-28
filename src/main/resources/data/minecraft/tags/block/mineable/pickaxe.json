@@ -1,6 +1,15 @@
 {
   "replace": false,
   "values": [
-    "beyond_the_signal:radio_receiver"
+    "beyond_the_signal:radio_receiver",
+    "beyond_the_signal:reinforced_concrete",
+    "beyond_the_signal:steel_panel",
+    "beyond_the_signal:industrial_floor",
+    "beyond_the_signal:warning_light",
+    "beyond_the_signal:antenna_mast",
+    "beyond_the_signal:dish_panel",
+    "beyond_the_signal:antenna_feed",
+    "beyond_the_signal:antenna_mount",
+    "beyond_the_signal:signal_decoder"
   ]
 }

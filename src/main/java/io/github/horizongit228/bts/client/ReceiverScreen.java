@@ -18,7 +18,7 @@ public final class ReceiverScreen extends HandledScreen<ReceiverHandler> {
     private ButtonWidget autoButton, muteButton;
     public ReceiverScreen(ReceiverHandler handler,PlayerInventory inv,Text title) {
         super(handler,inv,title);
-        backgroundWidth=264; backgroundHeight=220;
+        backgroundWidth=264; backgroundHeight=240;
     }
     private Text tr(String key) { return Text.translatable("gui.beyond_the_signal."+key); }
     private void send(int id) {
@@ -32,6 +32,7 @@ public final class ReceiverScreen extends HandledScreen<ReceiverHandler> {
         button("prev",10,192,29,0); button("next",42,192,29,1);
         button("scan",74,192,55,2); autoButton=button("auto_off",132,192,60,3);
         muteButton=button("sound_on",195,192,59,4);
+        button("record",176,214,78,5);
     }
     @Override protected void handledScreenTick() {
         super.handledScreenTick();
@@ -48,8 +49,8 @@ public final class ReceiverScreen extends HandledScreen<ReceiverHandler> {
     @Override protected void drawForeground(DrawContext c,int mx,int my) {}
     @Override protected void drawBackground(DrawContext c,float delta,int mx,int my) {
         int l=x,t=y;
-        c.fill(l,t,l+264,t+220,0xff293238);
-        c.fill(l+2,t+2,l+262,t+218,0xff101b20);
+        c.fill(l,t,l+264,t+240,0xff293238);
+        c.fill(l+2,t+2,l+262,t+238,0xff101b20);
         c.fill(l+7,t+7,l+257,t+31,0xff233a3b);
         c.drawText(textRenderer,title,l+12,t+11,GREEN,false);
         c.drawText(textRenderer,"BTS / RX-01",l+190,t+11,DIM,false);
@@ -80,6 +81,8 @@ public final class ReceiverScreen extends HandledScreen<ReceiverHandler> {
         c.fill(gx+handler.channel()*bw,wy,gx+handler.channel()*bw+1,wy+48,0xffe5f7df);
         String key=handler.reading().name().toLowerCase(Locale.ROOT);
         c.drawText(textRenderer,tr("status."+key),gx,t+174,handler.reading()==SignalModel.Reading.REPEATING_SIGNAL?0xffffd66b:GREEN,false);
+        if(handler.reading()==SignalModel.Reading.RARE_SIGNAL) c.drawText(textRenderer,tr("raw_binary"),gx,t+184,0xffffd66b,false);
+        c.drawText(textRenderer,tr("antenna."+handler.antenna()),gx,t+219,DIM,false);
         if(handler.reading()==SignalModel.Reading.REPEATING_SIGNAL)
             c.drawText(textRenderer,"2 / 3 / 5 / 7 / 11 / 13",gx,t+184,0xffffd66b,false);
     }

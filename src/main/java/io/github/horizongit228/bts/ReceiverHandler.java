@@ -10,7 +10,7 @@ import net.minecraft.world.World;
 
 public final class ReceiverHandler extends ScreenHandler {
     private static final int CHANNEL=0, READING=1, AUTO=2, MUTED=3, COUNT=4, BINS=5;
-    private static final int PROPERTIES=BINS+SignalModel.CHANNEL_COUNT;
+    private static final int ANTENNA=BINS+SignalModel.CHANNEL_COUNT, AIM=ANTENNA+1, TILT=ANTENNA+2, PROPERTIES=ANTENNA+3;
     private final ArrayPropertyDelegate data = new ArrayPropertyDelegate(PROPERTIES);
     private final World world;
     private final BlockPos pos;
@@ -29,6 +29,9 @@ public final class ReceiverHandler extends ScreenHandler {
             sample(false);
         }
     }
+    public int antenna(){return data.get(ANTENNA);}
+    public int aim(){return data.get(AIM);}
+    public int tilt(){return data.get(TILT);}
     public int channel() { return data.get(CHANNEL); }
     public int count() { return data.get(COUNT); }
     public boolean automatic() { return data.get(AUTO)!=0; }
@@ -55,6 +58,7 @@ public final class ReceiverHandler extends ScreenHandler {
             case 2 -> { if(world.getTime()-lastScan>=5) sample(true); }
             case 3 -> data.set(AUTO,automatic()?0:1);
             case 4 -> data.set(MUTED,muted()?0:1);
+            case 5 -> { sample(false); SignalArchive.record(player,world,pos,channel(),reading()); }
             default -> { return false; }
         }
         return true;
@@ -69,15 +73,20 @@ public final class ReceiverHandler extends ScreenHandler {
     }
     private void sample(boolean audible) {
         boolean overworld=world.getRegistryKey().equals(World.OVERWORLD);
-        boolean sky=world.isSkyVisible(pos.up()), thunder=world.isThundering();
+        var array=AntennaArray.find(world,pos);
+        long time=world.getTimeOfDay(), day=Math.floorDiv(time,24000);
+        boolean aligned=array.aligned(day);
+        data.set(ANTENNA,!array.present()?0:!array.complete()?1:!array.clear()?2:aligned?4:3);
+        data.set(AIM,array.direction());data.set(TILT,array.tilt());
+        boolean sky=world.isSkyVisible(pos.up()) || (array.complete() && array.clear()), thunder=world.isThundering();
         long seed=world.getTime()*31+pos.asLong();
-        for(int i=0;i<SignalModel.CHANNEL_COUNT;i++) data.set(BINS+i,SignalModel.power(i,overworld,sky,thunder,seed));
-        var reading=SignalModel.scan(channel(),overworld,sky,thunder);
+        for(int i=0;i<SignalModel.CHANNEL_COUNT;i++) data.set(BINS+i,SignalModel.observedPower(SignalModel.observe(i,overworld,sky,thunder,aligned,day,time),i,seed));
+        var reading=SignalModel.observe(channel(),overworld,sky,thunder,aligned,day,time);
         data.set(READING,reading.ordinal());
         data.set(COUNT,(count()+1)%30000);
         lastScan=world.getTime();
         if(audible && !muted()) {
-            if(reading==SignalModel.Reading.REPEATING_SIGNAL && lastAudible!=reading)
+            if((reading==SignalModel.Reading.REPEATING_SIGNAL || reading==SignalModel.Reading.RARE_SIGNAL) && lastAudible!=reading)
                 ReceiverSounds.play(world,pos,ReceiverSounds.DETECT,.65f);
             else if(reading==SignalModel.Reading.INTERFERENCE)
                 ReceiverSounds.play(world,pos,ReceiverSounds.INTERFERENCE,.25f);
