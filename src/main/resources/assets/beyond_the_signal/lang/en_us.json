@@ -61,5 +61,6 @@
   "direction.beyond_the_signal.north": "North",
   "direction.beyond_the_signal.east": "East",
   "direction.beyond_the_signal.south": "South",
-  "direction.beyond_the_signal.west": "West"
+  "direction.beyond_the_signal.west": "West",
+  "itemGroup.beyond_the_signal.main": "Beyond the Signal"
 }

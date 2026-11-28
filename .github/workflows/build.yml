@@ -24,3 +24,13 @@ jobs:
           path: |
             build/libs/*.jar
             !build/libs/*-sources.jar
+      - name: Test worldgen on a fresh server
+        run: python3 scripts/worldgen_smoke.py
+        timeout-minutes: 12
+      - name: Upload worldgen logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: worldgen-server-logs
+          path: run/logs/latest.log
+          if-no-files-found: ignore

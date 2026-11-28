@@ -2,13 +2,12 @@ package io.github.horizongit228.bts;
 
 import java.util.ArrayList;
 import java.util.List;
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.Blocks;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
-import net.minecraft.item.ItemGroups;
+import net.minecraft.item.ItemGroup;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.util.Identifier;
@@ -37,7 +36,10 @@ public final class Equipment {
         Registry.register(Registries.ITEM,id(name),i); group.add(i); return i;
     }
     public static void init(){
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.BUILDING_BLOCKS).register(e->BUILDING.forEach(e::add));
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.FUNCTIONAL).register(e->DEVICES.forEach(e::add));
+        // Calling init loads and registers all static equipment entries.
+    }
+    public static void addToTab(ItemGroup.Entries entries){
+        BUILDING.forEach(entries::add);
+        DEVICES.forEach(entries::add);
     }
 }

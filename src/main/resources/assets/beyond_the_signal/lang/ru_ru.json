@@ -61,5 +61,6 @@
   "direction.beyond_the_signal.north": "Север",
   "direction.beyond_the_signal.east": "Восток",
   "direction.beyond_the_signal.south": "Юг",
-  "direction.beyond_the_signal.west": "Запад"
+  "direction.beyond_the_signal.west": "Запад",
+  "itemGroup.beyond_the_signal.main": "Beyond the Signal"
 }

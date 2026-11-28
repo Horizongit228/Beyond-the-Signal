@@ -1,7 +1,7 @@
 plugins {
     id 'fabric-loom' version '1.7.4'
 }
-version = '0.3.0'
+version = '0.3.1'
 group = 'io.github.horizongit228'
 base { archivesName = 'beyond-the-signal' }
 
@@ -27,3 +27,6 @@ processResources {
     filesMatching('fabric.mod.json') { expand(version: project.version) }
 }
 test { useJUnitPlatform() }
+
+// Allow the headless worldgen smoke test to issue server-console commands.
+tasks.named('runServer', JavaExec) { standardInput = System.in }

@@ -1,4 +1,4 @@
-# Beyond the Signal v0.3.0 — Radio Observatory
+# Beyond the Signal v0.3.1 — Radio Observatory
 
 Minecraft Java 1.21.1 / Fabric / Java 21.
 
@@ -12,19 +12,19 @@ Minecraft Java 1.21.1 / Fabric / Java 21.
 - Four construction blocks and five equipment blocks have custom pixel textures, recipes, loot tables and models. The antenna is an assembled multiblock; the angle indicator rotates, the physical reflector does not.
 
 ## World generation
-Two vanilla jigsaw-based structures generate in new chunks in selected Overworld biomes: abandoned radio station (32-chunk spacing) and radio observatory (56-chunk spacing).
+Two vanilla jigsaw-based structures generate in new chunks in selected Overworld biomes: abandoned radio station (24-chunk spacing) and radio observatory (40-chunk spacing).
 For manual testing:
 ```
 /locate structure beyond_the_signal:abandoned_radio_station
 /locate structure beyond_the_signal:radio_observatory
 /place structure beyond_the_signal:radio_observatory
 ```
-Existing explored chunks are unchanged. Test templates in a disposable world.
+Existing explored chunks are unchanged. Enable Generate Structures in world creation and use a normal Overworld. Both structures use a single rigid starting template with jigsaw depth 1. Their spacing is reduced and eligible land biomes expanded. CI now runs a fresh-server locate smoke test in addition to the build. If locate fails, try /place template beyond_the_signal:abandoned_radio_station in a disposable world and attach latest.log to the issue.
 
 ## Build
 Requires JDK 21, Gradle 8.8, Fabric Loader 0.16.14 and Fabric API 0.102.1+1.21.1.
 `gradle build` runs unit tests and creates the JAR in build/libs. `gradle runClient` opens the development client. GitHub Actions uploads the JAR on successful build.
-Creative: Functional Blocks and Building Blocks.
+Creative: dedicated Beyond the Signal tab (receiver icon), all 12 items and blocks.
 
 ## Manual smoke test
 1. Place both structures and check all models, textures and block states.

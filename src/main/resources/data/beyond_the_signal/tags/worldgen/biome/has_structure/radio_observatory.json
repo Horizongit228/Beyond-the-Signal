@@ -5,6 +5,17 @@
     "minecraft:meadow",
     "minecraft:snowy_plains",
     "minecraft:windswept_hills",
-    "minecraft:savanna"
+    "minecraft:savanna",
+    "minecraft:sunflower_plains",
+    "minecraft:forest",
+    "minecraft:taiga",
+    "minecraft:birch_forest",
+    "minecraft:snowy_taiga",
+    "minecraft:savanna_plateau",
+    "minecraft:windswept_forest",
+    "minecraft:cherry_grove",
+    "minecraft:grove",
+    "minecraft:stony_peaks",
+    "minecraft:windswept_gravelly_hills"
   ]
 }
