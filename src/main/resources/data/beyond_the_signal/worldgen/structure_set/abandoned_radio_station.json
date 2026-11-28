@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "beyond_the_signal:abandoned_radio_station",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 32,
+    "separation": 12,
+    "salt": 17734101
+  }
+}

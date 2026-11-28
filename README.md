@@ -1,18 +1,34 @@
-# Beyond the Signal
+# Beyond the Signal v0.3.0 — Radio Observatory
 
-Minecraft Java 1.21.1 / Fabric / Java 21. Version 0.2.0.
+Minecraft Java 1.21.1 / Fabric / Java 21.
 
-## Receiver console
-Craft a Radio Receiver from three copper ingots, two iron ingots, redstone and an amethyst shard. Place under open sky in the Overworld. Right-click with an empty hand to open the console. Tune with the arrow buttons, scan manually or enable AUTO (one sample per second). SOUND toggles receiver feedback for this console session. Shift-right-click still tunes without opening the screen.
+## Gameplay
+- Craft a receiver and place it under open sky. Right-click to open the live spectrum and waterfall. Auto scans once per second; sound is optional.
+- Build a fixed stepped 3x3 reflector within four blocks horizontally and one block vertically of the receiver. The antenna beam is simulated, not a physical rotating dish.
+- From the mount (y=0), put two mast blocks at y=1 and y=2, a feed at y=3 in the center. Put four dish panels in the cardinal positions at y=2 and four corner panels at y=3. Keep the sky clear above it.
+- Right-click the mount to cycle cardinal directions; sneak-right-click cycles simulated elevation 30/60/90 degrees. The console reports whether the array is assembled and aligned. Direction and elevation of the artificial source change by in-game day.
+- Tune and scan. Without alignment the normal source is only a candidate. Rare binary frames appear during certain nights on different channels.
+- Carry blank cartridges; use RECORD on a stable signal. Hold a filled cartridge and right-click the signal decoder to read its raw binary and ASCII payload. The item retains data across saves.
+- Four construction blocks and five equipment blocks have custom pixel textures, recipes, loot tables and models. The antenna is an assembled multiblock; the angle indicator rotates, the physical reflector does not.
 
-The eight-channel spectrum shows relative simulated power; the waterfall shows the last 24 samples during the current GUI session. A narrow-band candidate can be found near the repeating signal. Thunder and obstructions affect the readings. Radio noise is original synthesized mono OGG audio; tuning and detection cues reuse vanilla audio. The simulation does not use real radio data or network requests.
-
-The server validates console distance/block, owns the tuning and computes spectral samples. The channel persists in block state; the console history and sound/auto switches are session-only. No permanent recordings yet.
+## World generation
+Two vanilla jigsaw-based structures generate in new chunks in selected Overworld biomes: abandoned radio station (32-chunk spacing) and radio observatory (56-chunk spacing).
+For manual testing:
+```
+/locate structure beyond_the_signal:abandoned_radio_station
+/locate structure beyond_the_signal:radio_observatory
+/place structure beyond_the_signal:radio_observatory
+```
+Existing explored chunks are unchanged. Test templates in a disposable world.
 
 ## Build
 Requires JDK 21, Gradle 8.8, Fabric Loader 0.16.14 and Fabric API 0.102.1+1.21.1.
-`gradle build` runs unit tests and creates the remapped JAR in build/libs. `gradle runClient` opens the development client. GitHub Actions also uploads the JAR on successful build.
-Creative: Functional Blocks or `/give @s beyond_the_signal:radio_receiver`.
+`gradle build` runs unit tests and creates the JAR in build/libs. `gradle runClient` opens the development client. GitHub Actions uploads the JAR on successful build.
+Creative: Functional Blocks and Building Blocks.
 
 ## Manual smoke test
-Open console, tune, scan, enable auto, mute, cover receiver and try thunder. Check waterfall updates and multiplayer state synchronization. Break receiver or walk away while GUI is open; it should close. Reopen world and verify stored frequency.
+1. Place both structures and check all models, textures and block states.
+2. Build the array, check incomplete/obstructed/ready states, tune mount.
+3. For a known rare window set day/time to 38000 ticks; test channel 3 (zero-based 2) with the correct aim. At day 1 the simulated direction index is 1 (west) and elevation is 30 degrees.
+4. Record with and without a blank cartridge, decode, save/reload.
+5. Check receiver GUI, sound and multiplayer. The simulation uses fictional local signals, not an external radio connection.
