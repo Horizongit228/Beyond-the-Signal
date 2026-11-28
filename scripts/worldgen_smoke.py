@@ -54,10 +54,10 @@ try:
     for name in ("abandoned_radio_station", "radio_observatory"):
         key = "beyond_the_signal:"+name
         command("execute in minecraft:overworld positioned 0 100 0 run locate structure "+key)
-        result = wait_for(lambda line: (key in line and "located at" in line)
+        result = wait_for(lambda line: (key in line and ("located at" in line or " is at [" in line))
                           or "Could not find" in line or "Unknown structure" in line
-                          or "Can't find" in line or "Unable to locate" in line, 120)
-        if key not in result or "located at" not in result:
+                          or "Can't find" in line or "Unable to locate" in line or "No structure" in line, 120)
+        if key not in result or not ("located at" in result or " is at [" in result):
             raise RuntimeError("Locate failed: "+result)
         print("BTS LOCATE PASS: "+key, flush=True)
     command("stop")

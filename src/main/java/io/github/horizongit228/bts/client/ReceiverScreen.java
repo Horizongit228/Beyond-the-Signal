@@ -42,7 +42,7 @@ public final class ReceiverScreen extends HandledScreen<ReceiverHandler> {
             int[] row=new int[SignalModel.CHANNEL_COUNT];
             for(int i=0;i<row.length;i++) row[i]=handler.power(i);
             history.addFirst(row);
-            while(history.size()>32) history.removeLast();
+            while(history.size()>24) history.removeLast();
         }
         autoButton.setMessage(tr(handler.automatic()?"auto_on":"auto_off"));
         sweepButton.setMessage(tr(handler.sweep()?"sweep_on":"sweep_off"));

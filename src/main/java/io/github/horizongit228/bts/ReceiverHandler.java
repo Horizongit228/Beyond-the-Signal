@@ -76,7 +76,7 @@ public final class ReceiverHandler extends ScreenHandler {
             int current=world.getBlockState(pos).get(RadioReceiverBlock.CHANNEL);
             if(current!=channel()) { data.set(CHANNEL,current); sample(false); }
             if(automatic() && world.getTime()-lastScan>=20){
-                if(sweep() && !SurveyModel.recordable(reading())){
+                if(sweep() && reading()!=SignalModel.Reading.REPEATING_SIGNAL && reading()!=SignalModel.Reading.RARE_SIGNAL){
                     int next=SignalModel.nextChannel(channel());
                     world.setBlockState(pos,world.getBlockState(pos).with(RadioReceiverBlock.CHANNEL,next));
                     data.set(CHANNEL,next);

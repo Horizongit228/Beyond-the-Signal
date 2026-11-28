@@ -2,7 +2,7 @@
   "type": "minecraft:smelting",
   "category": "misc",
   "ingredient": {
-    "item": "minecraft:sand"
+    "item": "minecraft:quartz"
   },
   "result": {
     "id": "beyond_the_signal:silicon_wafer",

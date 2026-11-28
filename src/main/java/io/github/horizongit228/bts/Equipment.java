@@ -25,9 +25,9 @@ public final class Equipment {
     public static final Block DECODER = block("signal_decoder",new DecoderBlock(AbstractBlock.Settings.copy(Blocks.IRON_BLOCK)),DEVICES);
     public static final Item BLANK = item("blank_cartridge",new Item(new Item.Settings()),DEVICES);
     public static final Item RECORDING = item("signal_cartridge",new Item(new Item.Settings().maxCount(1)),DEVICES);
-    public static final Block SOLAR = block("solar_panel",new Block(AbstractBlock.Settings.copy(Blocks.IRON_BLOCK).nonOpaque()),DEVICES);
+    public static final Block SOLAR = block("solar_panel",new ProfileBlock(AbstractBlock.Settings.copy(Blocks.IRON_BLOCK).nonOpaque(),ProfileBlock.SOLAR),DEVICES);
     public static final Block BATTERY = block("battery_bank",new BatteryBlock(AbstractBlock.Settings.copy(Blocks.IRON_BLOCK)),DEVICES);
-    public static final Block CABLE = block("power_cable",new Block(AbstractBlock.Settings.copy(Blocks.IRON_BLOCK).nonOpaque()),DEVICES);
+    public static final Block CABLE = block("power_cable",new ProfileBlock(AbstractBlock.Settings.copy(Blocks.IRON_BLOCK).nonOpaque(),ProfileBlock.CABLE),DEVICES);
     public static final Block FILTER = block("radio_filter",new Block(AbstractBlock.Settings.copy(Blocks.IRON_BLOCK)),DEVICES);
     public static final Block AMPLIFIER = block("signal_amplifier",new Block(AbstractBlock.Settings.copy(Blocks.IRON_BLOCK)),DEVICES);
     public static final Block ANALYZER = block("analysis_terminal",new AnalysisBlock(AbstractBlock.Settings.copy(Blocks.IRON_BLOCK)),DEVICES);
