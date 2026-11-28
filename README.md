@@ -5,7 +5,7 @@ Minecraft Java 1.21.1 / Fabric / Java 21. Version 0.2.0.
 ## Receiver console
 Craft a Radio Receiver from three copper ingots, two iron ingots, redstone and an amethyst shard. Place under open sky in the Overworld. Right-click with an empty hand to open the console. Tune with the arrow buttons, scan manually or enable AUTO (one sample per second). SOUND toggles receiver feedback for this console session. Shift-right-click still tunes without opening the screen.
 
-The eight-channel spectrum shows relative simulated power; the waterfall shows the last 24 samples during the current GUI session. A narrow-band candidate can be found near the repeating signal. Thunder and obstructions affect the readings. Sound events currently reuse vanilla audio. The simulation does not use real radio data or network requests.
+The eight-channel spectrum shows relative simulated power; the waterfall shows the last 24 samples during the current GUI session. A narrow-band candidate can be found near the repeating signal. Thunder and obstructions affect the readings. Radio noise is original synthesized mono OGG audio; tuning and detection cues reuse vanilla audio. The simulation does not use real radio data or network requests.
 
 The server validates console distance/block, owns the tuning and computes spectral samples. The channel persists in block state; the console history and sound/auto switches are session-only. No permanent recordings yet.
 

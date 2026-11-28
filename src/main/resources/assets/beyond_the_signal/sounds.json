@@ -12,8 +12,8 @@
     "subtitle": "gui.beyond_the_signal.sound.noise",
     "sounds": [
       {
-        "name": "minecraft:block.fire.ambient",
-        "type": "event"
+        "name": "beyond_the_signal:radio_noise",
+        "volume": 1
       }
     ]
   },
@@ -30,8 +30,9 @@
     "subtitle": "gui.beyond_the_signal.sound.interference",
     "sounds": [
       {
-        "name": "minecraft:block.redstone_torch.burnout",
-        "type": "event"
+        "name": "beyond_the_signal:radio_noise",
+        "volume": 1,
+        "pitch": 0.6
       }
     ]
   }
