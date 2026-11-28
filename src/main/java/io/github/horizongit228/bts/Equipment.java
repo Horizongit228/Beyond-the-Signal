@@ -25,6 +25,25 @@ public final class Equipment {
     public static final Block DECODER = block("signal_decoder",new DecoderBlock(AbstractBlock.Settings.copy(Blocks.IRON_BLOCK)),DEVICES);
     public static final Item BLANK = item("blank_cartridge",new Item(new Item.Settings()),DEVICES);
     public static final Item RECORDING = item("signal_cartridge",new Item(new Item.Settings().maxCount(1)),DEVICES);
+    public static final Block SOLAR = block("solar_panel",new Block(AbstractBlock.Settings.copy(Blocks.IRON_BLOCK).nonOpaque()),DEVICES);
+    public static final Block BATTERY = block("battery_bank",new BatteryBlock(AbstractBlock.Settings.copy(Blocks.IRON_BLOCK)),DEVICES);
+    public static final Block CABLE = block("power_cable",new Block(AbstractBlock.Settings.copy(Blocks.IRON_BLOCK).nonOpaque()),DEVICES);
+    public static final Block FILTER = block("radio_filter",new Block(AbstractBlock.Settings.copy(Blocks.IRON_BLOCK)),DEVICES);
+    public static final Block AMPLIFIER = block("signal_amplifier",new Block(AbstractBlock.Settings.copy(Blocks.IRON_BLOCK)),DEVICES);
+    public static final Block ANALYZER = block("analysis_terminal",new AnalysisBlock(AbstractBlock.Settings.copy(Blocks.IRON_BLOCK)),DEVICES);
+    public static final Block INDICATOR = block("signal_indicator",new IndicatorBlock(AbstractBlock.Settings.copy(Blocks.IRON_BLOCK).luminance(s->s.get(IndicatorBlock.LEVEL)==0?0:8+s.get(IndicatorBlock.LEVEL)*2)),DEVICES);
+    public static final Block HAZARD = block("hazard_stripe",new Block(AbstractBlock.Settings.copy(Blocks.IRON_BLOCK)),BUILDING);
+    public static final Block VENT = block("ventilation_grille",new Block(AbstractBlock.Settings.copy(Blocks.IRON_BLOCK)),BUILDING);
+    public static final Block ACOUSTIC = block("acoustic_panel",new Block(AbstractBlock.Settings.copy(Blocks.WHITE_WOOL)),BUILDING);
+    public static final Block TILES = block("laboratory_tiles",new Block(AbstractBlock.Settings.copy(Blocks.STONE)),BUILDING);
+    public static final Block DARK = block("dark_steel",new Block(AbstractBlock.Settings.copy(Blocks.IRON_BLOCK)),BUILDING);
+    public static final Block WHITE = block("white_panel",new Block(AbstractBlock.Settings.copy(Blocks.IRON_BLOCK)),BUILDING);
+    public static final Item CIRCUIT = item("circuit_board",new Item(new Item.Settings()),DEVICES);
+    public static final Item COIL = item("copper_coil",new Item(new Item.Settings()),DEVICES);
+    public static final Item WAFER = item("silicon_wafer",new Item(new Item.Settings()),DEVICES);
+    public static final Item SCANNER = item("handheld_scanner",new SurveyTool(new Item.Settings().maxCount(1),false),DEVICES);
+    public static final Item NOTEBOOK = item("field_notebook",new SurveyTool(new Item.Settings().maxCount(1),true),DEVICES);
+    public static final Item CALIBRATOR = item("calibration_tool",new CalibratorItem(new Item.Settings().maxCount(1)),DEVICES);
     private Equipment() {}
     private static Identifier id(String name){return Identifier.of(BeyondTheSignal.MOD_ID,name);}
     private static Block block(String name,Block b,List<Item> group){

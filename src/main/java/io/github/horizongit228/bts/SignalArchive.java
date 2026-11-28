@@ -32,10 +32,16 @@ public final class SignalArchive {
         return s.toString();
     }
     public static String payload(SignalModel.Reading reading,long day){
-        return encode(reading==SignalModel.Reading.RARE_SIGNAL?MESSAGES[Math.floorMod(day/3,MESSAGES.length)]:"2 3 5 7 11 13");
+        return encode(switch(reading){
+            case RARE_SIGNAL -> MESSAGES[Math.floorMod(day/3,MESSAGES.length)];
+            case NATURAL_PULSAR -> "PULSAR PERIODIC EMISSION";
+            case SOLAR_BURST -> "SOLAR RADIO BURST";
+            case HYDROGEN_LINE -> "NEUTRAL HYDROGEN";
+            default -> "2 3 5 7 11 13";
+        });
     }
     public static boolean record(PlayerEntity player,World world,BlockPos pos,int channel,SignalModel.Reading reading){
-        if(reading!=SignalModel.Reading.REPEATING_SIGNAL && reading!=SignalModel.Reading.RARE_SIGNAL){
+        if(!SurveyModel.recordable(reading)){
             player.sendMessage(Text.translatable("message.beyond_the_signal.nothing_to_record"),false);return false;
         }
         int slot=-1;
@@ -46,6 +52,8 @@ public final class SignalArchive {
         nbt.putString("bits",payload(reading,day));nbt.putString("frequency",SignalModel.frequency(channel));
         nbt.putLong("day",day);nbt.putInt("x",pos.getX());nbt.putInt("z",pos.getZ());
         nbt.putBoolean("rare",reading==SignalModel.Reading.RARE_SIGNAL);
+        nbt.putString("reading",reading.name().toLowerCase(java.util.Locale.ROOT));
+        nbt.putString("crc",SurveyModel.checksum(nbt.getString("bits")));
         ItemStack stack=new ItemStack(Equipment.RECORDING);
         stack.set(DataComponentTypes.CUSTOM_DATA,NbtComponent.of(nbt));
         stack.set(DataComponentTypes.LORE,new LoreComponent(List.of(Text.literal(SignalModel.frequency(channel)+" MHz / Day "+day),

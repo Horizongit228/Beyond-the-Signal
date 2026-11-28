@@ -7,7 +7,7 @@ public final class SignalModel {
     };
     public static final int CHANNEL_COUNT = FREQUENCIES.length;
 
-    public enum Reading { NO_SKY, NO_SOURCE, INTERFERENCE, NOISE, CANDIDATE, REPEATING_SIGNAL, RARE_SIGNAL }
+    public enum Reading { NO_SKY, NO_SOURCE, INTERFERENCE, NOISE, CANDIDATE, REPEATING_SIGNAL, RARE_SIGNAL, NATURAL_PULSAR, SOLAR_BURST, HYDROGEN_LINE }
 
     private SignalModel() {}
 
@@ -28,6 +28,9 @@ public final class SignalModel {
             case INTERFERENCE -> 48 + noise * 2;
             case NOISE -> 8 + noise;
             case CANDIDATE -> 40 + noise;
+            case NATURAL_PULSAR -> 32 + noise;
+            case SOLAR_BURST -> 45 + noise;
+            case HYDROGEN_LINE -> 25 + noise;
             case REPEATING_SIGNAL, RARE_SIGNAL -> 82 + noise;
         };
     }
@@ -52,6 +55,9 @@ public final class SignalModel {
             case INTERFERENCE -> 48+noise*2;
             case NOISE -> 8+noise;
             case CANDIDATE -> 40+noise;
+            case NATURAL_PULSAR -> 32+noise;
+            case SOLAR_BURST -> 45+noise;
+            case HYDROGEN_LINE -> 25+noise;
             case REPEATING_SIGNAL, RARE_SIGNAL -> 82+noise;
         };
     }

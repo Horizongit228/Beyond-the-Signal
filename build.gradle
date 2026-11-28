@@ -1,7 +1,7 @@
 plugins {
     id 'fabric-loom' version '1.7.4'
 }
-version = '0.3.1'
+version = '0.4.0'
 group = 'io.github.horizongit228'
 base { archivesName = 'beyond-the-signal' }
 

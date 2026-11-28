@@ -10,12 +10,15 @@ import net.minecraft.world.World;
 
 public final class ReceiverHandler extends ScreenHandler {
     private static final int CHANNEL=0, READING=1, AUTO=2, MUTED=3, COUNT=4, BINS=5;
-    private static final int ANTENNA=BINS+SignalModel.CHANNEL_COUNT, AIM=ANTENNA+1, TILT=ANTENNA+2, PROPERTIES=ANTENNA+3;
+    private static final int ANTENNA=BINS+SignalModel.CHANNEL_COUNT, AIM=ANTENNA+1, TILT=ANTENNA+2, ENERGY=TILT+1, CHARGE=ENERGY+1, MODULES=CHARGE+1, SWEEP=MODULES+1, PROPERTIES=SWEEP+1;
     private final ArrayPropertyDelegate data = new ArrayPropertyDelegate(PROPERTIES);
     private final World world;
     private final BlockPos pos;
     private final PlayerEntity owner;
     private long lastScan = -100;
+    private long lastEnergy = -100;
+    private int lastEnergyMode=0;
+    private boolean lastFilter=false,lastAmplifier=false;
     private SignalModel.Reading lastAudible;
     public ReceiverHandler(int syncId, PlayerInventory inventory) {
         this(syncId, inventory, null, null);
@@ -29,6 +32,10 @@ public final class ReceiverHandler extends ScreenHandler {
             sample(false);
         }
     }
+    public int energy(){return data.get(ENERGY);}
+    public int charge(){return data.get(CHARGE);}
+    public int modules(){return data.get(MODULES);}
+    public boolean sweep(){return data.get(SWEEP)!=0;}
     public int antenna(){return data.get(ANTENNA);}
     public int aim(){return data.get(AIM);}
     public int tilt(){return data.get(TILT);}
@@ -59,6 +66,7 @@ public final class ReceiverHandler extends ScreenHandler {
             case 3 -> data.set(AUTO,automatic()?0:1);
             case 4 -> data.set(MUTED,muted()?0:1);
             case 5 -> { sample(false); SignalArchive.record(player,world,pos,channel(),reading()); }
+            case 6 -> { data.set(SWEEP,sweep()?0:1); if(sweep())data.set(AUTO,1); }
             default -> { return false; }
         }
         return true;
@@ -67,7 +75,14 @@ public final class ReceiverHandler extends ScreenHandler {
         if(world!=null && canUse(owner)) {
             int current=world.getBlockState(pos).get(RadioReceiverBlock.CHANNEL);
             if(current!=channel()) { data.set(CHANNEL,current); sample(false); }
-            if(automatic() && world.getTime()-lastScan>=20) sample(true);
+            if(automatic() && world.getTime()-lastScan>=20){
+                if(sweep() && !SurveyModel.recordable(reading())){
+                    int next=SignalModel.nextChannel(channel());
+                    world.setBlockState(pos,world.getBlockState(pos).with(RadioReceiverBlock.CHANNEL,next));
+                    data.set(CHANNEL,next);
+                }
+                sample(true);
+            }
         }
         super.sendContentUpdates();
     }
@@ -76,12 +91,27 @@ public final class ReceiverHandler extends ScreenHandler {
         var array=AntennaArray.find(world,pos);
         long time=world.getTimeOfDay(), day=Math.floorDiv(time,24000);
         boolean aligned=array.aligned(day);
+        var network=PowerNetwork.find(world,pos);
+        long now=world.getTime();
+        boolean consume=now-lastEnergy>=20;
+        var supply=PowerNetwork.supply(world,network,consume);
+        if(consume){lastEnergy=now;lastEnergyMode=supply.mode();lastFilter=supply.filter();lastAmplifier=supply.amplifier();}
+        else if(supply.mode()==2){lastEnergyMode=2;lastFilter=supply.filter();lastAmplifier=supply.amplifier();}
+        else if(lastEnergyMode==2){lastEnergyMode=0;lastFilter=false;lastAmplifier=false;}
+        data.set(ENERGY,lastEnergyMode);
+        data.set(CHARGE,supply.charge());
+        data.set(MODULES,(lastFilter?1:0)|(lastAmplifier?2:0));
         data.set(ANTENNA,!array.present()?0:!array.complete()?1:!array.clear()?2:aligned?4:3);
         data.set(AIM,array.direction());data.set(TILT,array.tilt());
         boolean sky=world.isSkyVisible(pos.up()) || (array.complete() && array.clear()), thunder=world.isThundering();
         long seed=world.getTime()*31+pos.asLong();
-        for(int i=0;i<SignalModel.CHANNEL_COUNT;i++) data.set(BINS+i,SignalModel.observedPower(SignalModel.observe(i,overworld,sky,thunder,aligned,day,time),i,seed));
-        var reading=SignalModel.observe(channel(),overworld,sky,thunder,aligned,day,time);
+        boolean rain=world.isRaining(), powered=lastEnergyMode!=0;
+        for(int i=0;i<SignalModel.CHANNEL_COUNT;i++){
+            var reading=SurveyModel.observe(i,overworld,sky,thunder,rain,aligned,powered,lastFilter,lastAmplifier,day,time);
+            data.set(BINS+i,SurveyModel.strength(reading,i,seed,lastAmplifier));
+        }
+        var reading=SurveyModel.observe(channel(),overworld,sky,thunder,rain,aligned,powered,lastFilter,lastAmplifier,day,time);
+        PowerNetwork.indicate(world,network,reading);
         data.set(READING,reading.ordinal());
         data.set(COUNT,(count()+1)%30000);
         lastScan=world.getTime();
