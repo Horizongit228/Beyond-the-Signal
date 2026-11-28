@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "beyond_the_signal:block/radio_receiver"
+      }
+    }
+  ]
+}

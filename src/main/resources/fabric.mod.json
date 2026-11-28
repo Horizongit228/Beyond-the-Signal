@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "beyond_the_signal",
+  "version": "${version}",
+  "name": "Beyond the Signal",
+  "description": "Listen to the unknown.",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "io.github.horizongit228.bts.BeyondTheSignal"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.14",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "block.beyond_the_signal.radio_receiver": "Радиоприёмник",
+  "message.beyond_the_signal.tuned": "Канал %s/8 — %s МГц",
+  "message.beyond_the_signal.scan": "Сканирование %s МГц…",
+  "message.beyond_the_signal.no_sky": "Приём заблокирован. Установите приёмник под открытым небом.",
+  "message.beyond_the_signal.no_source": "В этом измерении источник не обнаружен.",
+  "message.beyond_the_signal.interference": "Широкополосные помехи. Дождитесь окончания грозы.",
+  "message.beyond_the_signal.noise": "Только фоновый шум.",
+  "message.beyond_the_signal.candidate": "Слабый узкополосный пик. Проверьте соседнюю частоту.",
+  "message.beyond_the_signal.repeating_signal": "НЕИЗВЕСТНЫЙ СИГНАЛ — повторяющиеся группы импульсов: 2, 3, 5, 7, 11, 13. Возможно, источник искусственный."
+}

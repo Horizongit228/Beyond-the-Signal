@@ -1,0 +1,11 @@
+{
+  "block.beyond_the_signal.radio_receiver": "Radio Receiver",
+  "message.beyond_the_signal.tuned": "Channel %s/8 — %s MHz",
+  "message.beyond_the_signal.scan": "Scanning %s MHz…",
+  "message.beyond_the_signal.no_sky": "Reception blocked. Place the receiver under open sky.",
+  "message.beyond_the_signal.no_source": "No detectable source in this dimension.",
+  "message.beyond_the_signal.interference": "Broadband interference. Wait for the storm to pass.",
+  "message.beyond_the_signal.noise": "Background noise only.",
+  "message.beyond_the_signal.candidate": "Weak narrow-band peak. Try a neighboring frequency.",
+  "message.beyond_the_signal.repeating_signal": "UNIDENTIFIED SIGNAL — repeating pulse groups: 2, 3, 5, 7, 11, 13. Possible artificial source."
+}
