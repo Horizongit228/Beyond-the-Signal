@@ -1,4 +1,4 @@
-# Beyond the Signal v0.4.0 — Research Network
+# Beyond the Signal v0.5.0
 
 Minecraft Java 1.21.1 / Fabric / Java 21.
 

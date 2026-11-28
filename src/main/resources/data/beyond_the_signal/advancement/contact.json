@@ -1,0 +1,30 @@
+{
+  "parent": "beyond_the_signal:decoder",
+  "display": {
+    "icon": {
+      "id": "beyond_the_signal:pending_cartridge"
+    },
+    "title": {
+      "translate": "advancement.beyond_the_signal.contact.title"
+    },
+    "description": {
+      "translate": "advancement.beyond_the_signal.contact.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "beyond_the_signal:pending_cartridge"
+          }
+        ]
+      }
+    }
+  }
+}

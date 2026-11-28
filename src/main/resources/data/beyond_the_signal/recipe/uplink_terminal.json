@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "ACA",
+    "FTF",
+    "PPP"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "C": {
+      "item": "beyond_the_signal:copper_coil"
+    },
+    "F": {
+      "item": "beyond_the_signal:radio_filter"
+    },
+    "T": {
+      "item": "beyond_the_signal:analysis_terminal"
+    },
+    "P": {
+      "item": "beyond_the_signal:steel_panel"
+    }
+  },
+  "result": {
+    "id": "beyond_the_signal:uplink_terminal",
+    "count": 1
+  }
+}

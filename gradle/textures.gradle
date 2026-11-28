@@ -42,7 +42,7 @@ tasks.register('generateBtsTextures') {
         [[37,45,46],[221,110,25],[77,185,101],[239,55,43]].eachWithIndex { c,i ->
             render('block','indicator_'+i) { x,y -> x==0||x==15||y==0||y==15 ? metal(43,0) : rgb(c[0],c[1],c[2]) }
         }
-        def items = ['circuit_board','copper_coil','silicon_wafer','handheld_scanner','field_notebook','calibration_tool']
+        def items = ['circuit_board','copper_coil','silicon_wafer','handheld_scanner','field_notebook','calibration_tool','pending_cartridge']
         items.each { id ->
             render('item',id) { x,y ->
                 if(x<2||x>13||y<2||y>14) return 0
@@ -53,6 +53,7 @@ tasks.register('generateBtsTextures') {
                     case 'field_notebook': return x==4 ? rgb(195,153,95) : y==6||y==8||y==10 ? rgb(209,191,148) : rgb(120,85,55)
                     case 'handheld_scanner': return y<9 ? ((x+y)%4==0?rgb(125,238,167):rgb(20,62,55)) : metal(74,0)
                     case 'calibration_tool': return y<8 ? rgb(200,190,103) : metal(73,0)
+                    case 'pending_cartridge': return y<7 ? rgb(212,167,61) : y>11 ? metal(45,0) : rgb(76,88,92)
                     default: return x%4==0||y%4==0 ? rgb(195,162,68) : rgb(39,130,86)
                 }
             }

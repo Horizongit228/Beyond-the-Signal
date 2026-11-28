@@ -124,5 +124,21 @@
   "advancement.beyond_the_signal.decoder.title": "Between the Lines",
   "advancement.beyond_the_signal.decoder.description": "Build a signal decoder",
   "advancement.beyond_the_signal.amplifier.title": "Low Noise",
-  "advancement.beyond_the_signal.amplifier.description": "Build an amplifier"
+  "advancement.beyond_the_signal.amplifier.description": "Build an amplifier",
+  "block.beyond_the_signal.uplink_terminal": "Uplink Terminal",
+  "item.beyond_the_signal.pending_cartridge": "Pending Cartridge",
+  "gui.beyond_the_signal.status.contact_reply": "REPLY FRAME",
+  "message.beyond_the_signal.uplink_help": "A decoded rare recording is required. Connect power and align an antenna.",
+  "message.beyond_the_signal.uplink_conditions": "Uplink unavailable in this dimension or during a storm.",
+  "message.beyond_the_signal.uplink_alignment": "The antenna is not aligned.",
+  "message.beyond_the_signal.uplink_power": "The uplink needs power.",
+  "message.beyond_the_signal.uplink_wait": "No reply yet. About %s seconds remain.",
+  "message.beyond_the_signal.uplink_decoded_required": "A decoded rare recording is required.",
+  "message.beyond_the_signal.uplink_complete": "Channel closed. Keep observing.",
+  "message.beyond_the_signal.uplink_sent": "Frame transmitted. Check the terminal in about %s seconds.",
+  "message.beyond_the_signal.uplink_received": "Reply frame %s received.",
+  "message.beyond_the_signal.contact_frame": "Contact frame #%s",
+  "message.beyond_the_signal.pending_lore": "Return this cartridge to the uplink terminal.",
+  "advancement.beyond_the_signal.contact.title": "First Contact",
+  "advancement.beyond_the_signal.contact.description": "Transmit a frame beyond the world"
 }

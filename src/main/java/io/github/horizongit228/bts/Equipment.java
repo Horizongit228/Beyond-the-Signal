@@ -44,6 +44,8 @@ public final class Equipment {
     public static final Item SCANNER = item("handheld_scanner",new SurveyTool(new Item.Settings().maxCount(1),false),DEVICES);
     public static final Item NOTEBOOK = item("field_notebook",new SurveyTool(new Item.Settings().maxCount(1),true),DEVICES);
     public static final Item CALIBRATOR = item("calibration_tool",new CalibratorItem(new Item.Settings().maxCount(1)),DEVICES);
+    public static final Block UPLINK = block("uplink_terminal",new UplinkBlock(AbstractBlock.Settings.copy(Blocks.IRON_BLOCK)),DEVICES);
+    public static final Item PENDING = item("pending_cartridge",new Item(new Item.Settings().maxCount(1)),DEVICES);
     private Equipment() {}
     private static Identifier id(String name){return Identifier.of(BeyondTheSignal.MOD_ID,name);}
     private static Block block(String name,Block b,List<Item> group){

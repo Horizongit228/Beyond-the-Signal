@@ -73,6 +73,8 @@ public final class SignalArchive {
             player.sendMessage(Text.translatable("message.beyond_the_signal.binary",bits),false);
             player.sendMessage(Text.translatable("message.beyond_the_signal.decoded",decoded),false);
             nbt.putBoolean("decoded",true);
+            if(nbt.getInt("contact_stage")==ContactProtocol.STAGES)
+                player.sendMessage(Text.translatable("message.beyond_the_signal.uplink_complete"),false);
             stack.set(DataComponentTypes.CUSTOM_DATA,NbtComponent.of(nbt));
             stack.set(DataComponentTypes.LORE,new LoreComponent(List.of(Text.literal(nbt.getString("frequency")+" MHz"),Text.literal(decoded))));
         }catch(IllegalArgumentException ex){player.sendMessage(Text.translatable("message.beyond_the_signal.bad_recording"),false);}

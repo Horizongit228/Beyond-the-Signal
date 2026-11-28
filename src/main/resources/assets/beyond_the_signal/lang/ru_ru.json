@@ -124,5 +124,21 @@
   "advancement.beyond_the_signal.decoder.title": "Между строк",
   "advancement.beyond_the_signal.decoder.description": "Создайте декодер",
   "advancement.beyond_the_signal.amplifier.title": "Меньше шума",
-  "advancement.beyond_the_signal.amplifier.description": "Создайте малошумящий усилитель"
+  "advancement.beyond_the_signal.amplifier.description": "Создайте малошумящий усилитель",
+  "block.beyond_the_signal.uplink_terminal": "Терминал связи",
+  "item.beyond_the_signal.pending_cartridge": "Кассета ожидания",
+  "gui.beyond_the_signal.status.contact_reply": "ОТВЕТНЫЙ СИГНАЛ",
+  "message.beyond_the_signal.uplink_help": "Для связи нужна расшифрованная редкая запись. Подключите питание и наведите антенну.",
+  "message.beyond_the_signal.uplink_conditions": "Связь недоступна в этом измерении или во время грозы.",
+  "message.beyond_the_signal.uplink_alignment": "Антенна не наведена на источник.",
+  "message.beyond_the_signal.uplink_power": "Терминалу связи требуется питание.",
+  "message.beyond_the_signal.uplink_wait": "Ответ ещё не получен. Осталось около %s секунд.",
+  "message.beyond_the_signal.uplink_decoded_required": "Требуется расшифрованная запись редкого сигнала.",
+  "message.beyond_the_signal.uplink_complete": "Канал закрыт. Продолжайте наблюдение.",
+  "message.beyond_the_signal.uplink_sent": "Посылка отправлена. Проверьте терминал примерно через %s секунд.",
+  "message.beyond_the_signal.uplink_received": "Получен ответный кадр %s.",
+  "message.beyond_the_signal.contact_frame": "Кадр связи #%s",
+  "message.beyond_the_signal.pending_lore": "Верните кассету в терминал связи.",
+  "advancement.beyond_the_signal.contact.title": "Первый контакт",
+  "advancement.beyond_the_signal.contact.description": "Передайте кадр за пределы мира"
 }

@@ -1,7 +1,7 @@
 plugins {
     id 'fabric-loom' version '1.7.4'
 }
-version = '0.4.0'
+version = '0.5.0'
 group = 'io.github.horizongit228'
 base { archivesName = 'beyond-the-signal' }
 
@@ -32,3 +32,5 @@ test { useJUnitPlatform() }
 tasks.named('runServer', JavaExec) { standardInput = System.in }
 
 apply from: 'gradle/textures.gradle'
+
+tasks.named('sourcesJar') { dependsOn('generateBtsTextures') }
