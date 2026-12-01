@@ -1,0 +1,5 @@
+# COSMOS LAB — Android
+A passive GNSS observation experiment for Android 8+ (Java 17).
+Open the app outdoors, grant precise location, and tap Start. Observations stop when the app leaves the foreground. Export a CSV before closing the app; up to 100,000 rows are retained in memory, and exact coordinates are not collected in the CSV. Data is exported only through the Android document picker. The app does not request INTERNET permission.
+Satellite status contains azimuth, elevation, C/N0, carrier frequency where available and fix usage. Raw observations contain pseudorange rate and its uncertainty; Doppler is estimated as -rate × carrier frequency / c (includes receiver clock drift; not satellite orbital speed). Unsupported data is blank, not simulated. Raw callbacks depend on the receiver/firmware. A lack of measurements is not evidence of interference.
+Build: JDK 17, Android SDK 35, Gradle 8.9, run gradle :app:assembleDebug. GitHub Actions builds on android-gnss pushes or manual dispatch. Download the cosmos-lab-debug artifact and extract app-debug.apk. Debug build, not a Play Store release.
