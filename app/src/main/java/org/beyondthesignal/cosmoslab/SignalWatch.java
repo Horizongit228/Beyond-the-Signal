@@ -30,7 +30,7 @@ final class SignalWatch {
     }
     void close(){if(out!=null){try{out.close();}catch(IOException e){error=true;}out=null;}}
     private static String num(double x){return Double.isFinite(x)?String.format(Locale.US,"%.3f",x):"";}
-    private static String csv(String x){return "\""+x.replace("\"","\u0022\u0022")+"\"";}
+    private static String csv(String x){return "\""+x.replace("\"","\"\"")+"\"";}
     private boolean emit(long now,long ns,String key,String type,double hz,double doppler,String detail){
         count++;recent.addFirst(type+" • "+key+" • "+detail);while(recent.size()>6)recent.removeLast();
         if(out!=null){try{
