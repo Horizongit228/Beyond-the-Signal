@@ -29,6 +29,15 @@ public class MainActivity extends Activity {
     private static final double MIN_CN0 = 20.0;
     private static final int HISTORY = 600;
     private File journal;
+    private SignalWatch watch;
+    private TextView watchText, navText;
+    private CheckBox sound;
+    private boolean navRegistered;
+    private long navCount, lastBeep;
+    private android.media.ToneGenerator tone;
+    private String exportKind="gnss";
+    private File navFile;
+    private BufferedWriter navWriter;
     private BufferedWriter writer;
     private String session = "";
     private long sessionRows, startNs;
@@ -69,6 +78,8 @@ public class MainActivity extends Activity {
         super.onCreate(b);
         lm = (LocationManager)getSystemService(LOCATION_SERVICE);
         journal = new File(getFilesDir(),"observations-v2.csv");
+        navFile=new File(getFilesDir(),"navigation-v3.csv");
+        watch=new SignalWatch(new File(getFilesDir(),"events-v3.csv"));
         ScrollView scroll = new ScrollView(this);
         scroll.setBackgroundColor(bg);
         LinearLayout root = new LinearLayout(this);
@@ -81,13 +92,29 @@ public class MainActivity extends Activity {
                 v.setPadding(a.left,a.top,a.right,a.bottom); return insets;
             });
         }
-        root.addView(text("COSMOS LAB 0.2 / BEYOND THE SIGNAL",22,cyan));
+        root.addView(text("COSMOS LAB 0.3 / BEYOND THE SIGNAL",22,cyan));
         root.addView(text("Пассивная GNSS-обсерватория · реальные данные · офлайн",14,Color.LTGRAY));
         state=text("Ожидание запуска",16,cyan); root.addView(state);
         LinearLayout controls = new LinearLayout(this);
         start=new Button(this); start.setText("Начать"); controls.addView(start,new LinearLayout.LayoutParams(0,-2,1));
         export=new Button(this); export.setText("CSV"); controls.addView(export,new LinearLayout.LayoutParams(0,-2,1));
         root.addView(controls);
+        LinearLayout tools=new LinearLayout(this);
+        Button hydrogen=new Button(this);hydrogen.setText("1420 MHz");tools.addView(hydrogen,new LinearLayout.LayoutParams(0,-2,1));
+        Button events=new Button(this);events.setText("События CSV");tools.addView(events,new LinearLayout.LayoutParams(0,-2,1));
+        root.addView(tools);
+        hydrogen.setOnClickListener(v->{stop();startActivity(new Intent(this,HydrogenActivity.class));});
+        events.setOnClickListener(v->exportFile("events"));
+        Button navExport=new Button(this);navExport.setText("Навигационные сообщения CSV");root.addView(navExport);
+        navExport.setOnClickListener(v->exportFile("nav"));
+        root.addView(text("SIGNAL WATCH • проверка происхождения",18,cyan));
+        watchText=text("Нет событий в текущем сеансе",13,Color.WHITE);root.addView(watchText);
+        sound=new CheckBox(this);sound.setText("Звук при новом типе аномалии");sound.setTextColor(Color.WHITE);root.addView(sound);
+        CheckBox night=new CheckBox(this);night.setText("Ночной режим (тусклый экран)");night.setTextColor(Color.WHITE);root.addView(night);
+        night.setOnCheckedChangeListener((control,checked)->{
+            WindowManager.LayoutParams a=getWindow().getAttributes();a.screenBrightness=checked?0.03f:-1f;getWindow().setAttributes(a);
+        });
+        navText=text("Навигационные сообщения: ожидание",13,Color.LTGRAY);root.addView(navText);
         info=text("Спутники: —",16,Color.WHITE); root.addView(info);
         sky=new Sky(); root.addView(sky,new LinearLayout.LayoutParams(-1,dp(290)));
         root.addView(text("G GPS • E Galileo • R ГЛОНАСС • C BeiDou • J QZSS • S SBAS • I NavIC",12,Color.LTGRAY));
@@ -128,11 +155,25 @@ public class MainActivity extends Activity {
         });
         updateInfo();
         export.setOnClickListener(v->{
+            exportKind="gnss";
             if(!journal.exists() || journal.length()==0){ Toast.makeText(this,"Нет данных для экспорта",Toast.LENGTH_SHORT).show(); return; }
             stop();
             Intent i=new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("text/csv").addCategory(Intent.CATEGORY_OPENABLE);
             i.putExtra(Intent.EXTRA_TITLE,"cosmos-lab-"+System.currentTimeMillis()+".csv"); startActivityForResult(i,42);
         });
+    }
+    private File chosenFile(String kind){
+        if("events".equals(kind))return watch.file;
+        if("nav".equals(kind))return navFile;
+        return journal;
+    }
+    private void exportFile(String kind){
+        if(exporting)return;
+        stop();File file=chosenFile(kind);
+        if(!file.exists()||file.length()==0){Toast.makeText(this,"Нет данных для экспорта",Toast.LENGTH_SHORT).show();return;}
+        exportKind=kind;
+        Intent i=new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("text/csv").addCategory(Intent.CATEGORY_OPENABLE);
+        i.putExtra(Intent.EXTRA_TITLE,"cosmos-"+kind+"-"+System.currentTimeMillis()+".csv");startActivityForResult(i,42);
     }
     private void requestStart(){
         if(checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)!=PackageManager.PERMISSION_GRANTED){
@@ -153,6 +194,9 @@ public class MainActivity extends Activity {
             writer=new BufferedWriter(new OutputStreamWriter(new FileOutputStream(journal,true),StandardCharsets.UTF_8));
             if(fresh){writer.write(HEADER);writer.newLine();writer.flush();}
             session=UUID.randomUUID().toString(); sessionRows=0; ioFailed=false; lastDiscontinuity=-1;
+            watch.begin(session);watchText.setText("Новый сеанс • нет событий");
+            navCount=0;lastBeep=0;
+            navText.setText("Навигационные сообщения: ожидание");
             startNs=android.os.SystemClock.elapsedRealtimeNanos(); history.clear();current.clear();signalAdapter.clear();
             clockText.setText("Часы приёмника: ожидание"); qualityText.setText("Контроль качества: ожидание");
             dopplerPlot.invalidate();frequencyPlot.invalidate();
@@ -162,6 +206,15 @@ public class MainActivity extends Activity {
             statusRegistered=lm.registerGnssStatusCallback(statusCb,handler);
             try { rawRegistered=lm.registerGnssMeasurementsCallback(rawCb,handler); }
             catch(RuntimeException e){ rawRegistered=false; }
+            try{
+                if(navFile.length()<SignalWatch.LIMIT){
+                    boolean freshNav=navFile.length()==0;
+                    navWriter=new BufferedWriter(new OutputStreamWriter(new FileOutputStream(navFile,true),StandardCharsets.UTF_8));
+                    if(freshNav){navWriter.write("utc_ms,elapsed_realtime_ns,session_id,svid,type,status,message_id,submessage_id,data_hex");navWriter.newLine();navWriter.flush();}
+                    navRegistered=lm.registerGnssNavigationMessageCallback(navCb,handler);
+                    if(!navRegistered)closeNav();
+                }else navText.setText("Журнал навигации заполнен");
+            }catch(Exception e){closeNav();navText.setText("Навигационные сообщения недоступны");}
             lm.requestLocationUpdates(LocationManager.GPS_PROVIDER,1000L,0f,loc,Looper.getMainLooper());
             state.setText("Наблюдение • статус "+(statusRegistered?"OK":"недоступен")+" • raw "+(rawRegistered?"ожидание":"недоступен"));
             start.setText("Стоп"); updateInfo();
@@ -174,20 +227,39 @@ public class MainActivity extends Activity {
             if(statusRegistered) try { lm.unregisterGnssStatusCallback(statusCb); } catch(RuntimeException ignored){}
             if(rawRegistered) try { lm.unregisterGnssMeasurementsCallback(rawCb); } catch(RuntimeException ignored){}
             statusRegistered=false; rawRegistered=false;
+            closeNav();watch.close();
             closeJournal(); getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
             start.setText("Начать"); state.setText("Остановлено • журнал на устройстве"); updateInfo();
         }
     }
     @Override protected void onPause(){ stop(); super.onPause(); }
-    @Override protected void onDestroy(){ stop(); super.onDestroy(); }
+    @Override protected void onDestroy(){stop();if(tone!=null){tone.release();tone=null;}super.onDestroy();}
+    private void closeNav(){
+        if(navRegistered){try{lm.unregisterGnssNavigationMessageCallback(navCb);}catch(RuntimeException ignored){}navRegistered=false;}
+        if(navWriter!=null){try{navWriter.close();}catch(IOException ignored){}navWriter=null;}
+    }
+    private final GnssNavigationMessage.Callback navCb=new GnssNavigationMessage.Callback(){
+        @Override public void onStatusChanged(int status){if(running)navText.setText("Навигационные сообщения: статус "+status+" | "+navCount);}
+        @Override public void onGnssNavigationMessageReceived(GnssNavigationMessage m){
+            if(!running||navWriter==null)return;
+            try{
+                StringBuilder hex=new StringBuilder();for(byte b:m.getData())hex.append(String.format(Locale.US,"%02x",b&255));
+                navWriter.write(System.currentTimeMillis()+","+android.os.SystemClock.elapsedRealtimeNanos()+","+session+","+m.getSvid()+","+m.getType()+","+m.getStatus()+","+m.getMessageId()+","+m.getSubmessageId()+","+hex);
+                navWriter.newLine();navWriter.flush();navCount++;
+                navText.setText("Навигационные сообщения: "+navCount+" | тип "+m.getType());
+                if(navFile.length()>=SignalWatch.LIMIT){closeNav();navText.setText("Журнал навигации заполнен");}
+            }catch(Exception e){closeNav();navText.setText("Ошибка журнала навигации");}
+        }
+    };
     @Override protected void onActivityResult(int request,int result,Intent data){
         super.onActivityResult(request,result,data);
         if(request==42 && result==RESULT_OK && data!=null && data.getData()!=null){
             exporting=true;start.setEnabled(false);export.setEnabled(false);
             final android.net.Uri uri=data.getData();
+            final File source=chosenFile(exportKind);
             new Thread(()->{
                 String message;
-                try(InputStream in=new BufferedInputStream(new FileInputStream(journal));OutputStream out=getContentResolver().openOutputStream(uri,"wt")){
+                try(InputStream in=new BufferedInputStream(new FileInputStream(source));OutputStream out=getContentResolver().openOutputStream(uri,"wt")){
                     if(out==null)throw new IOException("no stream");
                     byte[] buf=new byte[32768];int n;while((n=in.read(buf))!=-1)out.write(buf,0,n);
                     message="CSV экспортирован";
@@ -292,6 +364,7 @@ public class MainActivity extends Activity {
             String clockFields=clock.getTimeNanos()+","+(clock.hasFullBiasNanos()?Long.toString(clock.getFullBiasNanos()):"")+","+f(clock.hasBiasNanos()?clock.getBiasNanos():Double.NaN)+","+f(drift)+","+f(driftSigma)+","+disc;
             StringBuilder t=new StringBuilder();
             int good=0,bad=0;current.clear();HashSet<String> seen=new HashSet<>();
+            boolean newEvent=false;
             double sec=(elapsed-startNs)/1e9;
             for(GnssMeasurement m:event.getMeasurements()){
                 double hz=m.hasCarrierFrequencyHz()?m.getCarrierFrequencyHz():Double.NaN;
@@ -301,11 +374,21 @@ public class MainActivity extends Activity {
                 String key=prefix(m.getConstellationType())+id+" / "+(Double.isFinite(hz)?String.format(Locale.US,"%.3f MHz",hz/1e6):"? MHz");
                 String flag=flags(m.getConstellationType(),hz,m.getCn0DbHz(),rate,uncertainty,m.getMultipathIndicator());
                 if(!seen.add(key))flag+=(flag.isEmpty()?"":"|")+"REPEATED_KEY";
+                boolean clockCheck=clock.getTimeNanos()<=1;
+                if(clockCheck)flag+=(flag.isEmpty()?"":"|")+"CLOCK_VALUE_CHECK";
+                if(m.getConstellationType()==0)flag+=(flag.isEmpty()?"":"|")+"UNKNOWN_CONSTELLATION";
+                if(m.getSvid()<=0||(m.getConstellationType()==1&&m.getSvid()>32))flag+=(flag.isEmpty()?"":"|")+"SVID_CHECK";
+                String signature=key+"|"+f(m.getCn0DbHz())+"|"+f(rate)+"|"+f(uncertainty)+"|"+clock.getTimeNanos();
+                newEvent|=watch.observe(now,elapsed,key,m.getConstellationType(),hz,doppler,uncertainty,disc,flag,signature,jump);
                 boolean ok=flag.isEmpty();if(ok)good++;else bad++;
                 Sample sample=new Sample(key,m.getConstellationType(),disc,sec,hz,m.getCn0DbHz(),doppler,uncertainty,ok);
                 current.add(sample);remember(sample);
                 t.append(key).append("  ").append(shown(doppler)).append(" Hz ± ").append(shown(uncertainty*hz/C)).append(" Hz").append(ok?"":" ⚠ "+flag).append('\n');
                 add(now+","+elapsed+",raw,"+sys+","+id+",,,"+f(m.getCn0DbHz())+","+f(hz)+",,"+f(rate)+","+f(uncertainty)+","+f(doppler)+","+session+","+clockFields+","+m.getState()+","+m.getMultipathIndicator()+","+flag);
+            }
+            watchText.setText(watch.summary());
+            if(newEvent&&sound.isChecked()&&elapsed-lastBeep>5_000_000_000L){
+                try{if(tone==null)tone=new android.media.ToneGenerator(android.media.AudioManager.STREAM_MUSIC,35);tone.startTone(android.media.ToneGenerator.TONE_PROP_BEEP,150);lastBeep=elapsed;}catch(RuntimeException ignored){}
             }
             rawText.setText(t.length()>0?t.toString():"Пустая эпоха");
             qualityText.setText("Raw: "+good+" прошли фильтр / "+bad+" с флагами. Флаги — проверка качества, не доказательство помех.");
