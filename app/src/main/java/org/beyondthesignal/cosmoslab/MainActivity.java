@@ -108,7 +108,7 @@ public class MainActivity extends Activity {
             public void onItemSelected(AdapterView<?> parent,View v,int pos,long id){dopplerPlot.invalidate();}
             public void onNothingSelected(AdapterView<?> parent){dopplerPlot.invalidate();}
         });
-        filter.setOnCheckedChangeListener((b,checked)->{dopplerPlot.invalidate();frequencyPlot.invalidate();});
+        filter.setOnCheckedChangeListener((buttonView,checked)->{dopplerPlot.invalidate();frequencyPlot.invalidate();});
         root.addView(text("Сигналы: C/N₀ (дБ-Гц), частота (МГц)",15,cyan));
         satText=text("Нет измерений",13,Color.WHITE); root.addView(satText);
         root.addView(text("Сырые измерения и оценка Доплера (Гц)",15,cyan));
